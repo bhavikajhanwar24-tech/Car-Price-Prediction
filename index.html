@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Predictor</title>
+
+    <!-- Bootstrap & CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* Smooth fade-in animation for result box */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-box {
+            animation: fadeIn 0.8s ease-in-out;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border: 2px solid #0d6efd;
+            color: #0a3d91;
+            font-weight: 600;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .emoji {
+            font-size: 1.6rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="#">🚗 Car Price Predictor</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <h3 class="text-center text-primary fw-semibold mb-4">Predict Your Car Price</h3>
+
+                        <!-- 🔹 Keep your input form exactly as it is -->
+                        <form method="post" action="/predict">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Car Company</label>
+                                    <select name="company" class="form-select" required>
+                                        <option value="" >Select Company</option>
+                                        {% for c in companies %}
+                                            <option value="{{c}}">{{c}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Car Model</label>
+                                    <select name="car_models" class="form-select" required>
+                                        <option value="" >Select Model</option>
+                                        {% for m in car_models %}
+                                            <option value="{{m}}">{{m}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Year of Purchase</label>
+                                    <select name="year" class="form-select" required>
+                                        <option value="" >Select Year</option>
+                                        {% for y in years %}
+                                            <option value="{{y}}">{{y}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Fuel Type</label>
+                                    <select name="fuel_type" class="form-select" required>
+                                        <option value="" >Select Fuel</option>
+                                        {% for f in fuel_types %}
+                                            <option value="{{f}}">{{f}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label class="form-label">Kms Driven</label>
+                                    <input type="number" name="kilo_driven" class="form-control" placeholder="e.g. 35000" required>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold">
+                                    Predict Price 💰
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- 🔹 Beautiful animated result section -->
+                        {% if prediction %}
+                        <div class="result-box text-center mt-4 fs-5">
+                            <span class="emoji">✨</span>
+                            <strong>Predicted Price:</strong> ₹{{ prediction }}
+                            <span class="emoji">🚘</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
